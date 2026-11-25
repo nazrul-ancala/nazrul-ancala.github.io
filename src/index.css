@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* Contra-style tokens, see DESIGN.md */
+@theme {
+  --color-ink: #14171f;
+  --color-paper: #ffffff;
+  --color-mist: #f5f6f9;
+  --color-hairline: #e5e7eb;
+  --color-slate: #677084;
+  --color-fog: #9ba2b0;
+  --color-graphite: #373f51;
+  --color-charcoal: #222834;
+  --color-deep-ink: #050505;
+  --color-pearl: #d0d4dc;
+  --color-iris: #6a57e3;
+  --color-lilac: #ddd8ff;
+  --color-orchid: #cd74dd;
+  --color-wine: #45192f;
+  --color-coral: #ff5a5e;
+  --color-lime: #f0fb96;
+
+  --font-heading: 'Newsreader', 'Georgia', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.43;
+  --text-body-sm--letter-spacing: -0.01em;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--letter-spacing: -0.01em;
+  --text-subheading: 1.1875rem;
+  --text-subheading--line-height: 1.33;
+  --text-subheading--letter-spacing: -0.01em;
+  --text-heading-sm: 1.4375rem;
+  --text-heading-sm--line-height: 1.39;
+  --text-heading-sm--letter-spacing: -0.01em;
+  --text-display: 3.625rem;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.01em;
+
+  --container-page: 75rem;
+
+  --radius-card: 4px;
+  --radius-input: 10px;
+  --radius-nav: 16px;
+  --radius-button: 24px;
+  --radius-tag: 32px;
+
+  --shadow-button: 0 4px 10px 0 rgb(34 40 52 / 0.05), -2px 18px 18px 0 rgb(34 40 52 / 0.04);
+  --shadow-nav: 0 10px 20px 0 rgb(0 0 0 / 0.05);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The one multi-colour wash in the system. Hero only. */
+.hero-wash {
+  background: linear-gradient(90deg, rgb(205, 243, 253), rgb(157, 222, 249) 42.88%, rgb(151, 157, 241) 94.62%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus, var(--color-ink));
+  outline-offset: 3px;
+}
+
+/* One moment: the hero headline rises out of a clipped line on load. */
+@keyframes rise {
+  from { transform: translateY(105%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes settle {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.rise {
+  display: inline-block;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+.settle {
+  animation: settle 0.7s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .settle { animation: none; }
+}
