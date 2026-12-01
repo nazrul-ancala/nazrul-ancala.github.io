@@ -80,12 +80,15 @@ export default function ProjectDetail() {
           )}
         </div>
 
-        <ProjectShot
-          image={project.image}
-          title={project.title}
-          tone="iris"
-          className="mt-10 border border-hairline"
-        />
+        {/* Client projects have no screenshots; skip the empty hero block there */}
+        {project.image && (
+          <ProjectShot
+            image={project.image}
+            title={project.title}
+            tone="iris"
+            className="mt-10 border border-hairline"
+          />
+        )}
 
         <div className="mt-16 grid md:grid-cols-12 gap-x-10 gap-y-12">
           <div className="md:col-span-7">

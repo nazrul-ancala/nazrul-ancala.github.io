@@ -1,19 +1,124 @@
 // ── Edit this file to fill in your real project details ─────────────────────
 export const projects = [
+  // Client work at Ancala: no screenshots or repository links, the code and screens belong to the client.
+  {
+    slug: 'mbpj-seis-pj-kompaun',
+    title: 'MBPJ: SEIS COB Module and PJ Kompaun',
+    role: 'Developer on the Ancala team (client work)',
+    description:
+      'Two systems for Majlis Bandaraya Petaling Jaya: the COB complaint module in the staff system SEIS, and PJ Kompaun, the public portal for compound appeals.',
+    longDescription: `
+      Client work at Ancala Solution for Majlis Bandaraya Petaling Jaya (MBPJ). I worked on two connected systems: SEIS, the internal system council staff use, and PJ Kompaun, the public portal where people look up their compounds and appeal online.
+
+      In SEIS I built the complaint side of the COB (Commissioner of Buildings) module: registering a complaint, recording statements with Borang 29 notices, minutes, the case diary and documents, then compound recommendations, summons and the PDF forms officers print. Every save goes through an Oracle stored procedure that I wrote with the screen.
+
+      In PJ Kompaun I built compound search, online appeals with attachments, eMBPJ single sign-on (OIDC) and the ePay@MBPJ payment link for accepted appeals, plus a token-secured API so SEIS can read appeal attachments. Both systems run on Laravel and Oracle.
+    `,
+    tags: ['Laravel', 'Oracle', 'PL/SQL', 'Livewire', 'Blade', 'Playwright'],
+    images: [],
+    features: [
+      'SEIS: complaint register and case file for the COB (building commissioner) unit',
+      'Statement recording with question sets, Borang 29 notices and printed forms',
+      'Minutes, case diary, photos, document checklist and private file uploads',
+      'Compound recommendations, compound and summons generation, with PDF forms',
+      'Oracle stored procedures behind every save, audit logging and menu-based access rights',
+      'PJ Kompaun: compound search, and one online appeal for up to 20 compounds with attachments',
+      'Appeal tracking in five tabs, with a 14-day window and the ePay@MBPJ link for accepted appeals',
+      'eMBPJ single sign-on (OIDC with PKCE), a printable compound copy, and a token-secured API for SEIS',
+    ],
+    flows: [
+      {
+        title: 'A COB case in SEIS',
+        steps: [
+          { who: 'Officer', label: 'Registers the complaint: an offence, or an ignored award' },
+          { who: 'Officer', label: 'Records statements, with Borang 29 notices up to three times per person' },
+          { who: 'Officer', label: 'Keeps minutes, the case diary, photos and documents on the case' },
+          { who: 'Officer', label: 'Recommends a compound, or issues a summons when it cannot be compounded' },
+          { who: 'SEIS',    label: 'Prints the forms and writes an audit entry at each stage' },
+        ],
+        note: 'Offences usually end in a compound and ignored awards in prosecution. Every save goes through an Oracle stored procedure.',
+      },
+      {
+        title: 'An online compound appeal (PJ Kompaun to SEIS)',
+        steps: [
+          { who: 'Public',     label: 'Signs in with eMBPJ single sign-on and searches their compounds' },
+          { who: 'Public',     label: 'Picks up to 20 compounds, gives a reason and attaches up to 5 files' },
+          { who: 'PJ Kompaun', label: 'Saves the whole appeal in one Oracle stored procedure call' },
+          { who: 'SEIS staff', label: 'Read the attachments through the token-secured API and decide' },
+          { who: 'Public',     label: 'Sees the result, and an accepted appeal shows an ePay link with 14 days to pay' },
+        ],
+        note: 'Compounds already under appeal, closed or summonsed are blocked. A rejected appeal can be filed again.',
+      },
+    ],
+    github: '',
+    demo: '',
+  },
+  {
+    slug: 'mbsj-mpp-portal',
+    title: 'MBSJ: MPP Portal',
+    role: 'Developer on the Ancala team (client work)',
+    description:
+      'Portal for the residents’ representative councils (MPP) of Majlis Bandaraya Subang Jaya. I built its Utiliti MPP module: electricity and water bills for community halls and cabins across 24 zones, tracked against yearly allocations.',
+    longDescription: `
+      Client work at Ancala Solution for Majlis Bandaraya Subang Jaya (MBSJ). The portal supports the Majlis Perwakilan Penduduk (MPP), the residents’ representative councils across 24 zones: their programmes, budgets, meetings and reports.
+
+      My main piece is the Utiliti MPP module. MPP zones run community halls and cabins, and the council gives each type of asset a yearly utility allocation. Staff register each hall or cabin in its zone with its TNB and Air Selangor account numbers, then enter every month’s electricity and water bills, including the part the MPP pays itself. The module works out how much of the allocation each asset has left as the year goes on, and a 12-month grid per zone shows which months are still missing.
+
+      The yearly Excel report has three sheets: monthly TNB bills, monthly water bills, and a summary per hall with the allocation used, the balance, what the MPP still owes and arrears, with zone subtotals. Every save goes through a MySQL stored procedure. I also built the main dashboard, with Chart.js charts filtered by year, programme type and zone, where zone users see only their own zone.
+    `,
+    tags: ['Laravel 12', 'MySQL', 'Stored procedures', 'Laravel Excel', 'Chart.js', 'Blade'],
+    images: [],
+    features: [
+      'Utiliti MPP: register community halls and cabins per zone, with TNB and Air Selangor account numbers',
+      'Yearly utility allocation per asset type, saved as one header with its detail lines',
+      'Monthly electricity and water bills per asset, including the part the MPP pays itself',
+      'Running allocation balance per asset, worked out from every earlier month of the year',
+      '12-month grid per zone showing which months are filled in and which are missing',
+      'Excel report with three sheets: TNB bills, water bills, and a summary with balance, amount owed and arrears',
+      'Dashboard with Chart.js charts by year, programme type and zone, scoped to each user’s zone',
+      'Also: maintenance allocations split across the 24 zones, council-member reports and a public member search',
+    ],
+    flows: [
+      {
+        title: 'A month of utility bills',
+        steps: [
+          { who: 'Admin',  label: 'Sets the year’s allocation for each asset type' },
+          { who: 'Staff',  label: 'Registers each hall or cabin in its zone with its TNB and water account numbers' },
+          { who: 'Staff',  label: 'Opens the zone’s 12-month grid and picks a month' },
+          { who: 'Staff',  label: 'Enters each asset’s electricity and water bills, and the part the MPP paid' },
+          { who: 'System', label: 'Shows each asset’s remaining allocation for the year' },
+        ],
+        note: 'Remaining allocation = yearly allocation − this month’s net bills − the net bills of every earlier month.',
+      },
+      {
+        title: 'The yearly utilities report',
+        steps: [
+          { who: 'Staff',         label: 'Picks the year' },
+          { who: 'Laravel Excel', label: 'Builds a sheet of monthly TNB bills per hall, with zone subtotals' },
+          { who: 'Laravel Excel', label: 'Builds the same sheet for water bills' },
+          { who: 'Laravel Excel', label: 'Adds a summary: allocation used, balance, amount the MPP owes and arrears' },
+        ],
+        note: 'Every save behind these numbers goes through a MySQL stored procedure.',
+      },
+    ],
+    github: '',
+    demo: '',
+  },
+  // Personal projects
   {
     slug: 'project-one',
-    title: 'UnitCare',
+    title: 'UnitCare (MRS)',
     role: 'Sole developer',
     description:
-      'Resident portal for an apartment community: maintenance tickets, visitor passes, facility booking and parcels, with a separate dashboard for each role.',
+      'Resident portal for an apartment community: maintenance tickets, QR visitor passes, facility booking and parcels. Two Laravel apps over MySQL stored procedures, tested against a written spec.',
     longDescription: `
-      UnitCare (the GitHub repository is called Residential Management System) is a web system for running a residential community. Residents report maintenance problems, pre-register visitors, book facilities and see parcels waiting for them. Admins, security guards and technicians each get their own screens.
+      UnitCare (the GitHub repository is MRS, Maintenance Resident System) is a resident portal for an apartment community. Residents report maintenance problems, pre-register visitors with a QR pass, book facilities and see parcels waiting for them, while admins, security guards and technicians each get their own screens.
 
-      A resident submits a ticket with a category, a priority and up to five attachments. The admin assigns it to a technician, who updates the status and comments on the ticket until it is closed.
+      It is two Laravel apps: a Blade interface with session login, and a separate JSON API that the interface calls with Basic Auth credentials, checked once in middleware. Most data access goes through MySQL stored procedures, so the data rules live in one place, the same pattern I use with Oracle at work.
 
-      It is two Laravel apps: a Blade interface with session login, and a separate JSON API that the interface calls. Most data access goes through MySQL stored procedures. It runs in Docker, and a Playwright suite of about 64 end-to-end cases covers eight modules, each traced to a use case in a written requirements spec.
+      I wrote a requirements spec (SRS) with use cases, then 64 Playwright end-to-end cases across eight modules, each traced to a use case and shared with a test specification and report. Every run rebuilds a throwaway database from the schema and stored procedures, so results are repeatable. The whole stack runs in Docker, with PHP-FPM and Nginx for each app.
     `,
-    tags: ['Laravel 12', 'MySQL', 'Blade', 'Bootstrap', 'Docker', 'Playwright'],
+    tags: ['Laravel 12', 'MySQL', 'Stored procedures', 'Blade', 'Docker', 'Playwright'],
     image: '/images/project-1-dashboard.jpg',
     cardImage: '/images/project-1-landing.jpg',   // optional: image on the home page row, defaults to image
     images: [                // gallery: a path, or { src, caption }
@@ -29,10 +134,12 @@ export const projects = [
     features: [
       'Four roles (admin, resident, security, technician) with role-based routes',
       'Maintenance tickets with priority, attachments, technician assignment and comment threads',
-      'Visitor pre-registration with QR pass, gate check-in and nightly auto-checkout',
+      'Visitor pre-registration with a QR pass, and check-in and check-out at the gate',
       'Facility booking with an availability check and admin approval',
       'Parcel logging and collection tracking for security and residents',
       'Announcements, in-app notifications and reports',
+      '64 Playwright end-to-end cases across eight modules, each traced to a use case in the SRS',
+      'Docker setup with PHP-FPM and Nginx for each app',
     ],
     flows: [
       {
@@ -47,123 +154,29 @@ export const projects = [
         note: 'Residents, admins and technicians can all comment on the ticket.',
       },
       {
-        title: 'Visitor pass',
+        title: 'One request, end to end',
         steps: [
-          { who: 'Resident', label: 'Registers the visitor' },
-          { who: 'Resident', label: 'Gets a QR pass code' },
-          { who: 'Security', label: 'Looks the pass up at the gate' },
-          { who: 'Security', label: 'Checks the visitor in, later out' },
+          { who: 'Browser',   label: 'Submits a form in the Blade app' },
+          { who: 'Blade app', label: 'Calls the JSON API with Basic Auth credentials' },
+          { who: 'API',       label: 'One middleware checks the credentials' },
+          { who: 'API',       label: 'Calls a MySQL stored procedure' },
+          { who: 'MySQL',     label: 'The procedure applies the data rules and saves' },
         ],
-        note: 'An auto-checkout command is scheduled for 00:01 each day. Nothing in the Docker or Render setup runs the Laravel scheduler yet.',
-      },
-    ],
-    decisions: [
-      {
-        title: 'A thin interface over a separate API',
-        text: 'The Blade app only renders screens. Every data call goes to a JSON API, and one middleware checks the API credentials, so the check is not repeated in each controller.',
+        note: 'The Blade app only renders screens. Every data call goes through the API, so the rules live in one place.',
       },
       {
-        title: 'Rules in stored procedures',
-        text: 'Almost all create, read, update and delete work goes through 11 MySQL stored procedures, so the data rules live in one place. The trade-off: there are no PHPUnit tests, so behaviour is checked end to end through the interface instead.',
-      },
-      {
-        title: 'Tests tied to a written spec',
-        text: 'Each of the 64 Playwright cases traces to a use case in the requirements spec. Cases for known defects are declared as expected failures, so the gaps stay visible instead of being hidden.',
-      },
-    ],
-    nextSteps: [
-      'Email notifications and password reset are not built. Notifications are in-app only.',
-      'The daily auto-checkout needs the deployment to run the Laravel scheduler.',
-      'Only the end-to-end suite exists, with no unit tests yet.',
-      'Authorization and password handling need hardening before real use.',
-    ],
-    github: 'https://github.com/nazrul-ancala/Residential-Management-System',
-    demo: '',
-  },
-  {
-    slug: 'project-two',
-    title: 'Restaurant Management System',
-    role: 'Sole developer',
-    description:
-      'Role-based restaurant system: QR ordering at the table, a live kitchen board, payments with refunds, inventory and reports.',
-    longDescription: `
-      Restaurant Management System runs the daily work of a restaurant from one web app. Staff sign in with one of five roles (administrator, manager, waiter, chef, cashier) and each lands on their own page. Customers scan a QR code at the table and order from the menu without logging in.
-
-      An order moves from pending to preparing, ready, served and completed, and each step is limited to specific roles. The kitchen board updates live over Socket.IO. Completing an order records the payment method, and a refund needs a reason and is written to the audit log.
-
-      It is a TypeScript monorepo: an Express API with Prisma and PostgreSQL, and a React frontend built on the Velzon admin theme. Inventory is tracked by hand, with a stock-movement history. Twenty-four Playwright end-to-end tests cover menu, tables, orders, kitchen, payments and inventory.
-    `,
-    tags: ['TypeScript', 'Express 5', 'React 18', 'PostgreSQL', 'Prisma', 'Socket.IO'],
-    image: '/images/project-2-dashboard.jpg',
-    cardImage: '/images/project-2-kitchen.jpg',
-    images: [
-      { src: '/images/project-2-kitchen.jpg',     caption: 'Kitchen: live ticket board, with an urgent highlight after 15 minutes' },
-      { src: '/images/project-2-orders.jpg',      caption: 'Waiter: orders board from pending to served' },
-      { src: '/images/project-2-qr-ordering.jpg', caption: 'Customer: scan the table QR code and order, no login' },
-      { src: '/images/project-2-landing.jpg',     caption: 'Public landing page with signature dishes and restaurant details' },
-      { src: '/images/project-2-payments.jpg',    caption: 'Cashier: payment ledger by method, with refunds' },
-      { src: '/images/project-2-inventory.jpg',   caption: 'Inventory with reorder thresholds and low-stock alerts' },
-      { src: '/images/project-2-reports.jpg',     caption: 'Reports: revenue by day and order types, with CSV export' },
-      { src: '/images/project-2-audit-log.jpg',   caption: 'Audit log: each refund with its reason and the employee' },
-    ],
-    features: [
-      'Five staff roles, each with its own landing page and permitted actions',
-      'QR code per table, so customers order without logging in',
-      'Order status flow with per-role transitions, cancel and recall',
-      'Live kitchen board with an urgent highlight and sound alert',
-      'Payments by cash, card or DuitNow QR, with refunds recorded in the audit log',
-      'Menu with image upload, and inventory with stock history and low-stock alerts',
-      'Reports for sales, menu, inventory, waste, staff and kitchen times, with CSV export',
-    ],
-    flows: [
-      {
-        title: 'Order status',
+        title: 'A test run',
         steps: [
-          { who: 'Waiter',  label: 'Creates the order' },
-          { who: 'Chef',    label: 'Starts cooking' },
-          { who: 'Chef',    label: 'Marks it ready' },
-          { who: 'Waiter',  label: 'Serves it' },
-          { who: 'Cashier', label: 'Completes it with a payment method' },
+          { who: 'Setup',      label: 'Rebuilds a throwaway database from the schema and stored procedures' },
+          { who: 'Setup',      label: 'Seeds test accounts and facilities' },
+          { who: 'Setup',      label: 'Logs in once per role and saves the sessions' },
+          { who: 'Playwright', label: 'Runs 64 cases across eight modules' },
+          { who: 'Report',     label: 'Each case traces to a use case in the SRS' },
         ],
-        note: 'Managers and administrators can do every step. A waiter, manager or administrator can cancel an open order. Refunding a completed order needs a reason and is written to the audit log.',
-      },
-      {
-        title: 'QR order',
-        steps: [
-          { who: 'Customer', label: 'Scans the table QR code' },
-          { who: 'Customer', label: 'Picks items and sends the order, no login' },
-          { who: 'Kitchen board', label: 'The ticket appears live over Socket.IO' },
-          { who: 'Chef', label: 'Starts cooking' },
-        ],
-        note: 'From there the order follows the same status flow as above.',
+        note: 'For tests, both apps run on PHP’s built-in server, so the Docker stack and the development database are never touched.',
       },
     ],
-    decisions: [
-      {
-        title: 'Order rules in one status table',
-        text: 'The next allowed status and the roles allowed to make each step live in one table, not in scattered checks, so changing who may do what happens in one place.',
-      },
-      {
-        title: 'Payment and status change together',
-        text: 'Completing an order and recording its payment run in one database transaction, so an order cannot end up completed without a payment. Refunds work the same way.',
-      },
-      {
-        title: 'Exact money and a price snapshot',
-        text: 'Prices are stored as exact decimals, and the unit price is copied onto each order line, so editing a menu price later does not change old orders.',
-      },
-      {
-        title: 'Controller, service, repository',
-        text: 'Each backend module is split into controller, service and repository, with zod validation on input, so routing, rules and database access stay separate.',
-      },
-    ],
-    nextSteps: [
-      'Inventory is adjusted by hand. It is not deducted when an order completes, because there is no recipe model yet.',
-      'The audit log records order refunds only.',
-      'There are no receipts, and payments are recorded by method only, with no payment gateway.',
-      'Only end-to-end tests exist (24 Playwright cases), with no unit tests.',
-      'Security hardening is needed before production use.',
-    ],
-    github: 'https://github.com/nazrul-ancala/restaurant-management-system',
+    github: 'https://github.com/nazrul-ancala/MRS',
     demo: '',
   },
   {
@@ -171,15 +184,15 @@ export const projects = [
     title: 'Wedding Memories',
     role: 'Developer on a small team',
     description:
-      'Mobile web app where wedding guests share photos, videos and wishes on one live wall, with a QR screen for money gifts.',
+      'Mobile web app where wedding guests share photos, videos and wishes on one live wall. Media lives on Cloudflare R2, and releases deploy to a VPS through GitHub Actions.',
     longDescription: `
-      Wedding Memories was built for a real wedding. Guests open it on their phone, join with just a name, and add photos, albums, videos and text wishes to one live wall. A separate screen shows the couple's DuitNow QR code for money gifts.
+      Wedding Memories was built for a real wedding. Guests open it on their phone, join with just a name, and add photos, albums, videos and wishes to one live wall that updates as people post. A separate screen shows the couple's DuitNow QR code for money gifts, and the couple runs everything from a passcode-protected admin screen.
 
-      New posts appear on the wall as they are made. Guests can also build a three-photo strip in a story-size template to share. The couple or organiser uses a passcode-protected admin screen to remove posts, change the event details and fonts, upload the QR code and download everything as a zip.
+      Photos and videos go to Cloudflare R2, not the app server. The phone resizes images, asks the server for a signed upload link and sends the file straight to R2, so large uploads never pass through the VPS. Files are served from a cached Cloudflare media domain with no egress charge, which suits a one-day event where every guest keeps scrolling the wall.
 
-      It is a Next.js and TypeScript app on Supabase (Postgres and Realtime), with photos and videos stored in Cloudflare R2 through signed upload links. It has unit tests, and Playwright end-to-end tests run with iPhone Safari and Android Chrome profiles.
+      The app runs on a Linux VPS as a Node service behind an HTTPS reverse proxy, with Supabase for Postgres and Realtime. Every push runs lint, type checks, unit tests and a build that scans the bundle for leaked secrets. Publishing a GitHub Release waits for an approval, then GitHub Actions connects over SSH with a key that can only run the deploy script, which checks out the tag, builds and restarts. I built that deploy pipeline, the admin dashboard and part of the launch hardening.
     `,
-    tags: ['TypeScript', 'Next.js 16', 'React 19', 'Tailwind CSS', 'Supabase', 'Cloudflare R2'],
+    tags: ['Next.js 16', 'TypeScript', 'Supabase', 'Cloudflare R2', 'GitHub Actions', 'Linux VPS'],
     image: '/images/project-3-guest-wall.jpg',
     images: [
       { src: '/images/project-3-guest-share.jpg', caption: 'Guest: the share menu, writing a wish, and building a photo strip' },
@@ -188,14 +201,16 @@ export const projects = [
     features: [
       'Guests join with a name only, no password',
       'Live wall of photos, albums, videos and wishes, updated through Supabase Realtime',
-      'Uploads go straight to Cloudflare R2 through signed links, with images resized on the phone',
       'Photo strip editor: three photos in a 1080 by 1920 story template',
-      'A screen with the couple’s DuitNow QR code for money gifts',
-      'Admin screen for moderation, event settings, fonts, the QR code and a zip download of everything',
+      'DuitNow QR screen for money gifts, and an admin screen for moderation, settings and a zip download',
+      'Uploads go straight to Cloudflare R2 through signed links, and the server checks each file afterwards',
+      'Media served from a cached Cloudflare domain, with a 9 GB storage cap per event',
+      'CI on every push: lint, type checks, unit tests, build and a leaked-secret scan',
+      'Releases deploy to the VPS after an approval, and rolling back means redeploying an older tag',
     ],
     flows: [
       {
-        title: 'Posting a photo',
+        title: 'Posting a photo (Cloudflare R2)',
         steps: [
           { who: 'Phone',  label: 'Resizes the photos' },
           { who: 'Server', label: 'Checks limits and returns signed upload links, valid for 15 minutes' },
@@ -206,39 +221,15 @@ export const projects = [
         note: 'If an upload fails, the phone cancels it, and an hourly sweep removes any files left behind.',
       },
       {
-        title: 'Photo strip',
+        title: 'Shipping a release (CI/CD to the VPS)',
         steps: [
-          { who: 'Guest', label: 'Picks three photos' },
-          { who: 'Phone', label: 'Draws them into a story-size template (1080 by 1920)' },
-          { who: 'Phone', label: 'Uploads the finished image together with the three photos' },
-          { who: 'Guest', label: 'Shares it or saves it to the phone' },
+          { who: 'Developer',      label: 'Publishes a GitHub Release, for example v1.2.0' },
+          { who: 'GitHub Actions', label: 'Waits until a reviewer approves production' },
+          { who: 'GitHub Actions', label: 'Connects to the VPS over SSH with a pinned host key' },
+          { who: 'VPS',            label: 'The deploy script checks out the tag, builds and restarts the service' },
         ],
-        note: 'The server only accepts a strip when the files have the exact shape: a 1080 by 1920 image plus three photos.',
+        note: 'The SSH key can only run the deploy script. To roll back, run the same workflow with an older tag.',
       },
-    ],
-    decisions: [
-      {
-        title: 'Name-only identity',
-        text: 'Guests join with a name and no password. Each phone gets a random token that is stored hashed on the server and kept in a cookie, and the server uses it to know which posts belong to whom.',
-      },
-      {
-        title: 'Uploads that do not trust the phone',
-        text: 'Uploads are two steps with signed links, the server works out the file type itself, and every file is checked after it is uploaded, so a forged request cannot attach arbitrary files to a post.',
-      },
-      {
-        title: 'Media on Cloudflare R2',
-        text: 'Photos and videos live in R2, not Supabase Storage, because reads carry no egress charge for a media-heavy, one-day event with many viewers. Supabase stays for Postgres and Realtime.',
-      },
-      {
-        title: 'The phone makes the photo strip',
-        text: 'The finished strip is drawn on the phone, the same way photos are resized, so the server does no image processing. A posted strip never changes, even if the template is replaced later.',
-      },
-    ],
-    nextSteps: [
-      'Checks on real iPhone and Android phones are still pending. The tests use browser profiles for both.',
-      'Wedding-day traffic risks are written down but not fixed in code yet, for example a connection cap on the free Supabase plan.',
-      'Uploads are a single request with no resume on a bad connection.',
-      'One deployment serves one event. Several events would need the event to come from the address instead of a setting.',
     ],
     github: 'https://github.com/NKiNU/Wedding_Celebration',
     demo: '',

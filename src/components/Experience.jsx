@@ -3,18 +3,18 @@ import Section from './Section'
 // Source: resume (public/resume.pdf). Keep the two in step.
 const entries = [
   {
-    date: 'Oct 2025 – Present',
+    date: 'Oct 2026 – Present',
+    role: 'Software Developer',
+    place: 'Ancala Solution Sdn. Bhd.',
+    description:
+      'Develop and maintain Laravel web application modules for client systems, from requirements through to deployment. Build features on Oracle databases using stored procedures and Laravel. Debug UAT and production issues, improve query and page performance, and work with project managers and the team to turn client requirements into technical solutions.',
+  },
+  {
+    date: 'Oct 2025 – Sep 2026',
     role: 'Laravel Developer (PROTÉGÉ Programme)',
     place: 'Ancala Solution Sdn. Bhd.',
     description:
-      'Develop and maintain backend modules in Laravel, PHP and MySQL for client web applications, and design RESTful APIs for frontend integration. Debug issues, improve performance, turn client requirements into technical solutions, and take part in testing, deployment and maintenance.',
-  },
-  {
-    date: 'Mar 2025 – Aug 2025',
-    role: 'System Engineer Intern',
-    place: 'Beyond2U Sdn. Bhd.',
-    description:
-      'Supported deployment of Windows-based computer systems for government sector projects: OS imaging, software installation, hardware configuration and asset tagging. Configured user accounts and basic network connectivity, troubleshot deployment issues and kept the deployment documentation up to date.',
+      'Developed and maintained backend modules in Laravel, PHP and MySQL for client web applications, and designed RESTful APIs for frontend integration. Debugged issues, improved performance, turned client requirements into technical solutions, and took part in testing, deployment and maintenance.',
   },
   {
     date: 'Oct 2021 – Oct 2025',

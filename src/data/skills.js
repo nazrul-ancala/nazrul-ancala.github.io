@@ -1,9 +1,9 @@
 // Skill groups shown as the card strip in the hero. Source: resume skills list,
-// plus PostgreSQL, which the Restaurant Management System project uses.
+// plus PostgreSQL, which the Wedding Memories project uses (Supabase).
 // `tone` picks the card fill from the accent deck in DESIGN.md.
 export const skillGroups = [
   { name: 'Backend',  items: ['PHP', 'Laravel', 'Express.js', 'REST APIs'],                        tone: 'iris' },
-  { name: 'Data',     items: ['MySQL', 'PostgreSQL'],                                              tone: 'ink' },
+  { name: 'Data',     items: ['MySQL', 'Oracle (PL/SQL)', 'PostgreSQL'],                           tone: 'ink' },
   { name: 'Frontend', items: ['JavaScript', 'React', 'Bootstrap', 'Tailwind CSS', 'WordPress'],    tone: 'orchid' },
   { name: 'Tooling',  items: ['Git & GitHub', 'Docker', 'Postman', 'Basic Linux'],                 tone: 'wine' },
 ]

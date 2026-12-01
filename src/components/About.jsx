@@ -8,9 +8,11 @@ export default function About() {
         building backend web applications with Laravel, PHP, MySQL and RESTful APIs.
       </p>
       <p className="mt-6 max-w-xl text-body-lg text-slate">
-        I work as a Laravel Developer under the PROTÉGÉ Programme, contributing to feature
-        development, debugging, database design and client-driven web applications. My foundation
-        is backend development, database optimization and software engineering principles.
+        I work as a Software Developer, building Laravel web applications for clients. I started
+        in the PROTÉGÉ Programme and moved into the role at the same company. My work covers
+        feature development, debugging, database design and client-driven web applications. My
+        foundation is backend development, database optimization and software engineering
+        principles.
       </p>
     </Section>
   )

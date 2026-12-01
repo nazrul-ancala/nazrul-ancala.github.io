@@ -2,18 +2,19 @@ import Section from './Section'
 import ProjectCard from './ProjectCard'
 import { projects } from '../data/projects'
 
-// Fill colours for projects that have no screenshot yet. Never two vivid fills side by side.
-const placeholderDeck = ['iris', 'wine', 'orchid']
+// Fill colours for projects without a screenshot (the two client projects come first,
+// side by side in the 2-column grid). Never two vivid fills side by side.
+const placeholderDeck = ['iris', 'orchid', 'wine']
 
 export default function Projects() {
   return (
     <Section
       id="projects"
       title="Projects"
-      description="Three web systems I built end to end."
+      description="Client systems from my work at Ancala, and projects of my own."
       tone="mist"
     >
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2">
         {projects.map((project, i) => (
           <ProjectCard
             key={project.slug}
